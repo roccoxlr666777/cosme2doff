@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examen Inglés Cosmetología - UDAL</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap');
+        
+        :root {
+            --primary-blue: #0d47a1;
+            --secondary-blue: #1976d2;
+            --accent-green: #00695c; /* Verde Agua Cosmetología */
+            --secondary-green: #00897b;
+            --background-color: #f0f2f5;
+            --text-color-dark: #1a2b4b;
+            --text-color-light: #5a6a85;
+            --valid-color: #2e7d32;
+            --invalid-color: #c62828;
+            --warning-color: #ff8f00; 
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--background-color);
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        /* --- Estilos del Hub --- */
+        .hub-container {
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 600px; 
+            text-align: center;
+            margin: 20px auto;
+            position: relative;
+        }
+
+        .header-logo { max-width: 180px; margin-bottom: 20px; }
+        h1.hub-title { color: var(--text-color-dark); font-weight: 700; margin-bottom: 5px; }
+        p.subtitle { color: var(--text-color-light); margin-bottom: 30px; font-size: 1.1em; }
+
+        .exam-grid-container {
+            display: grid;
+            grid-template-columns: 1fr; 
+            gap: 15px;
+            margin-top: 30px;
+        }
+        .exam-card {
+            padding: 20px;
+            border-radius: 15px;
+            color: white;
+            font-weight: 600;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100px;
+            text-decoration: none; 
+        }
+        .exam-card:hover { transform: scale(1.05); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2); }
+        .exam-card span { display: block; }
+        .exam-card .version-tag { font-size: 0.7em; opacity: 0.8; margin-top: 5px; background-color: rgba(0,0,0,0.2); padding: 2px 8px; border-radius: 10px; }
+        
+        .exam-card.area-cosmetologia { background: linear-gradient(145deg, var(--accent-green), var(--secondary-green)); }
+
+        /* --- Estilos Generales del Examen --- */
+        .exam-page { display: none; }
+        .main-container { width: 95%; max-width: 1400px; margin: 20px auto; display: flex; flex-direction: column; align-items: center; }
+        .header h1 { color: var(--text-color-dark); margin: 0; font-size: 2.2rem; font-weight: 700; text-align: center;}
+        .student-info { display: flex; flex-wrap: wrap; gap: 15px; margin-bottom: 25px; background: #ffffff; padding: 20px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.07); justify-content: center; width: 100%; box-sizing: border-box; }
+        .student-info input { border: 1px solid #ccc; border-radius: 8px; padding: 10px 15px; font-size: 1rem; }
+        .progress-container { width: 100%; background-color: #e0e0e0; border-radius: 25px; margin-bottom: 25px; height: 20px; box-shadow: inset 0 1px 3px rgba(0,0,0,0.1); }
+        .progress-bar { width: 0%; height: 100%; background-color: var(--accent-green); border-radius: 25px; transition: width 0.4s ease-in-out; text-align: center; line-height: 20px; color: white; font-size: 0.8rem; }
+        .exam-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; width: 100%; }
+        .question-card { background-color: #ffffff; border-radius: 12px; border: 1px solid #e0e0e0; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; transition: all 0.3s ease; min-height: 320px; }
+        .question-card.unanswered-highlight { border-color: var(--invalid-color); box-shadow: 0 0 10px rgba(220, 53, 69, 0.4); }
+        .question-header { font-weight: 700; color: var(--text-color-dark); font-size: 1.1em; margin-bottom: 10px; text-align: center; }
+        .question-text { font-size: 1em; text-align: center; margin-bottom: 15px; flex-grow: 1; display: flex; align-items: center; justify-content: center; line-height: 1.5; }
+        
+        /* Estilos específicos */
+        .sentence-building-words { font-style: italic; color: var(--text-color-light); margin-bottom: 10px; font-size: 0.9em;}
+        .matching-container { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 15px; }
+        .matching-column { display: flex; flex-direction: column; gap: 8px; }
+        .matching-item { background-color: #f1f3f5; padding: 10px; border-radius: 6px; border: 1px solid #dee2e6; cursor: default; }
+        .grammar-id-sentence { font-weight: bold; margin-bottom: 10px; }
+        .grammar-element-tag { background-color: var(--warning-color); color: white; padding: 2px 6px; border-radius: 4px; font-size: 0.8em; margin: 0 3px;}
+        .sequencing-item { display: flex; align-items: center; margin-bottom: 10px; padding: 8px; border: 1px solid #ccc; border-radius: 6px; background-color: #f8f9fa;}
+        .sequencing-item select { margin-right: 15px; padding: 5px; border-radius: 4px; border: 1px solid #ccc; font-family: 'Montserrat', sans-serif;}
+        .sequencing-item span { flex-grow: 1; text-align: left; font-size: 0.9em; /* Más pequeño */}
+        .sequencing-feedback { margin-left: 10px; font-weight: bold; font-size: 1.2em; }
+        .instructions-es { font-size: 0.8em; color: var(--text-color-light); margin-top: 5px; display: block; }
+
+        .options { display: flex; flex-direction: column; gap: 8px; }
+        .option { background-color: #f8f9fa; border: 1px solid #dee2e6; padding: 12px; border-radius: 8px; font-size: 0.9em; text-align: center; cursor: pointer; transition: all 0.2s; }
+        .option.selected { background-color: var(--secondary-green); color: white; border-color: var(--accent-green); } 
+        .option.valid { background-color: var(--valid-color) !important; color: white; border-color: var(--valid-color); }
+        .option.invalid { background-color: var(--invalid-color) !important; color: white; border-color: var(--invalid-color); }
+        
+        .action-btn { 
+            margin-top: 30px; 
+            padding: 15px 30px; 
+            font-size: 1.2em; 
+            font-weight: 700; 
+            color: #fff; 
+            background: linear-gradient(45deg, var(--secondary-green), var(--accent-green)); 
+            border: none; 
+            border-radius: 8px; 
+            cursor: pointer; 
+            transition: transform 0.2s, box-shadow 0.2s, background 0.3s; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1); 
+        }
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 105, 92, 0.3); 
+        }
+        .action-btn.ready-to-submit {
+            background: linear-gradient(45deg, #1b5e20, #43a047); 
+        }
+         .action-btn.ready-to-submit:hover {
+            box-shadow: 0 6px 20px rgba(46, 125, 50, 0.3);
+        }
+
+        /* --- Estilos Modales --- */
+        .modal, .loader-overlay { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.7); justify-content: center; align-items: center; flex-direction: column; }
+        .modal-content { background-color: #fefefe; padding: 25px; border-radius: 15px; width: 90%; max-width: 450px; text-align: center; box-shadow: 0 5px 25px rgba(0,0,0,0.2); position: relative; }
+        .modal-content input[type="password"] { width: calc(100% - 30px); padding: 10px 15px; margin: 15px 0; border: 1px solid #ccc; border-radius: 8px; font-size: 1rem; }
+        .modal-content button { padding: 12px 25px; font-size: 1em; font-weight: 600; color: #fff; background-color: var(--accent-green); border: none; border-radius: 8px; cursor: pointer; } 
+        #result-image { width: 100%; border: 1px solid #ccc; border-radius: 8px; } 
+        .modal-instructions { margin: 15px 0; font-size: 1em; color: #333; line-height: 1.6; }
+        .modal-actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+        .close-btn { color: #aaa; position: absolute; top: 10px; right: 20px; font-size: 35px; font-weight: bold; cursor: pointer; }
+        #whatsapp-link { display: inline-block; padding: 12px 25px; background-color: #25D366; color: white; text-decoration: none; border-radius: 8px; font-weight: 700; font-size: 1.1em; } 
+        .download-btn-student { display: inline-block; padding: 12px 25px; background-color: var(--secondary-green); color: white; border: none; text-decoration: none; border-radius: 8px; font-weight: 700; font-size: 1.1em; cursor: pointer; } 
+        .loader-text { color: white; font-size: 1.2rem; margin-top: 15px; }
+        #results-card { position: absolute; left: -9999px; width: 400px; padding: 20px; background: white; border: 2px solid var(--accent-green); border-radius: 15px; font-family: 'Montserrat', sans-serif; color: #333; } 
+        #results-card h2 { color: var(--accent-green); text-align: center; font-size: 1.5rem; } 
+        #results-card p { margin: 8px 0; font-size: 1rem; }
+        #results-card .score { font-size: 2rem; font-weight: 700; color: var(--accent-green); text-align: center; margin-top: 15px; } 
+    </style>
+</head>
+<body>
+
+    <section id="hub-section">
+        <div class="hub-container">
+            <img src="https://placehold.co/400x100/00695c/ffffff?text=UDAL+Cosmetología" alt="Logo UDAL Cosmetología" class="header-logo">
+            <h1 class="hub-title">Exámenes de Cosmetología</h1>
+            <p class="subtitle">Selecciona la materia que deseas presentar.</p>
+            <div class="exam-grid-container">
+                 <div class="exam-card area-cosmetologia" data-exam-key="ingles-v2" data-passwords='["grammar"]'>
+                     <span>Inglés</span><span class="version-tag">Parcial 2</span>
+                 </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="exam-ingles-v2" class="exam-page"></section> 
+    
+    <div id="password-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Acceso al Examen</h2>
+            <p>Ingresa la contraseña proporcionada por tu profesor.</p>
+            <input type="password" id="password-input" placeholder="Contraseña">
+            <button id="password-submit">Acceder</button>
+            <p id="password-error" style="display: none; color: var(--invalid-color);">Contraseña incorrecta.</p>
+        </div>
+    </div>
+    
+    <div id="results-modal" class="modal">
+         <div class="modal-content">
+            <span class="close-btn">&times;</span>
+             <img id="result-image" src="" alt="Tarjeta de Calificación"> 
+             <p class="modal-instructions">
+                 <b>Paso 1:</b> Guarda la imagen de tu calificación.<br>
+                 <b>Paso 2:</b> Envía tus resultados por WhatsApp y descarga una copia de tu examen.
+             </p>
+             <div class="modal-actions">
+                 <a id="whatsapp-link" href="#" target="_blank">Enviar Resultados</a> 
+                 <button id="download-student-copy" class="download-btn-student">Descargar Copia</button>
+             </div>
+         </div>
+     </div>
+
+    <div id="loader" class="loader-overlay"><span class="loader-text">Procesando...</span></div>
+
+    <div id="results-card">
+         <h2>Resultado de Examen</h2>
+         <p><b>Materia:</b> <span id="card-materia"></span></p>
+         <p><b>Nombre:</b> <span id="card-nombre"></span></p>
+         <p><b>Licenciatura:</b> <span id="card-lic"></span></p>
+         <p><b>Grupo:</b> <span id="card-grupo"></span></p>
+         <div class="score">Calificación: <span id="card-score"></span></div>
+         <p><b>Tiempo Empleado:</b> <span id="card-time"></span></p>
+         <p><b>Fecha y Hora:</b> <span id="card-timestamp"></span></p>
+     </div>
+
+<script>
+    // --- LÓGICA DEL HUB Y NAVEGACIÓN ---
+    const hubSection = document.getElementById('hub-section');
+    const passModal = document.getElementById('password-modal');
+    const passwordInput = document.getElementById('password-input');
+    const passwordSubmit = document.getElementById('password-submit');
+    const passwordError = document.getElementById('password-error');
+    
+    let targetExamKey = '';
+    let currentPasswords = [];
+
+    // Función para barajar un array (Algoritmo Fisher-Yates)
+    function shuffleArray(array) {
+        for (let i = array.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [array[i], array[j]] = [array[j], array[i]];
+        }
+        return array;
+    }
+
+    // Función para randomizar opciones 
+    function randomizeOptions(questions) {
+        return questions.map(q => {
+             // Guardar el índice original para preguntas 'grammar' antes de barajar opciones
+             let originalCorrectIndex = -1;
+             if(q.type === 'grammar') {
+                 originalCorrectIndex = q.a; 
+             }
+
+            if (q.type === 'single' || q.type === 'grammar') {
+                const correctAnswer = q.o[q.a];
+                const options = [...q.o];
+                const shuffledOptions = shuffleArray(options);
+                const newCorrectIndex = shuffledOptions.findIndex(opt => opt === correctAnswer);
+                // Para grammar, necesitamos guardar la opción correcta original para la lógica de calificación
+                 const originalCorrectOption = (q.type === 'grammar') ? q.o[originalCorrectIndex] : null;
+                return { ...q, o: shuffledOptions, a: newCorrectIndex, originalCorrectOption };
+            }
+             if (q.type === 'multi') {
+                 const optionsWithValidity = q.o.map((option, index) => ({ option, isValid: q.v[index] }));
+                 const shuffledOptionsWithValidity = shuffleArray(optionsWithValidity);
+                 const shuffledOptions = shuffledOptionsWithValidity.map(item => item.option);
+                 const shuffledValidity = shuffledOptionsWithValidity.map(item => item.isValid);
+                 return { ...q, o: shuffledOptions, v: shuffledValidity };
+             }
+              if (q.type === 'sequencing') {
+                  const shuffledItems = shuffleArray([...q.items]);
+                  return { ...q, displayItems: shuffledItems }; 
+              }
+            return q; 
+        });
+    }
+
+
+    document.querySelectorAll('.exam-card').forEach(card => {
+        card.addEventListener('click', (e) => {
+            e.preventDefault(); 
+            targetExamKey = card.dataset.examKey;
+            try {
+                currentPasswords = JSON.parse(card.dataset.passwords);
+            } catch (err) {
+                currentPasswords = [];
+                console.error("Error parsing passwords for exam:", targetExamKey, err);
+                alert("Error al cargar la configuración del examen. Contacta al administrador.");
+                return; 
+            }
+            
+            passwordInput.value = '';
+            passwordError.style.display = 'none';
+            passModal.style.display = 'flex';
+            passwordInput.focus();
+        });
+    });
+
+    passModal.querySelector('.close-btn').onclick = () => { passModal.style.display = 'none'; };
+
+    passwordSubmit.addEventListener('click', () => {
+        const enteredPassword = passwordInput.value.trim().toLowerCase();
+        // Contraseña maestra universal simplificada
+        const isPasswordCorrect = currentPasswords.includes(enteredPassword) || enteredPassword === 'udal'; 
+
+        if (isPasswordCorrect) {
+            passModal.style.display = 'none';
+            hubSection.style.display = 'none'; 
+            const examSection = document.getElementById(`exam-${targetExamKey}`);
+            if (examSection) {
+                 if (examData[targetExamKey]) {
+                      if (!examData[targetExamKey].originalQuestions) {
+                          examData[targetExamKey].originalQuestions = JSON.parse(JSON.stringify(examData[targetExamKey].questions));
+                      }
+                     examData[targetExamKey].questions = randomizeOptions(JSON.parse(JSON.stringify(examData[targetExamKey].originalQuestions)));
+                 } else {
+                      console.error("Datos del examen no encontrados para:", targetExamKey);
+                      alert("Error: No se encontraron las preguntas para este examen.");
+                      hubSection.style.display = 'block'; 
+                      return;
+                 }
+                  initializeExam(examSection, targetExamKey); 
+                  examSection.style.display = 'block'; 
+            } else {
+                 console.error("Contenedor de examen no encontrado:", `exam-${targetExamKey}`);
+                 alert("Error al cargar la interfaz del examen. Intenta de nuevo.");
+                 hubSection.style.display = 'block'; 
+            }
+        } else {
+            passwordError.style.display = 'block';
+            passwordInput.value = '';
+        }
+    });
+
+
+    passwordInput.addEventListener('keyup', (event) => { if (event.key === 'Enter') passwordSubmit.click(); });
+    window.addEventListener('click', (event) => { if (event.target === passModal) passModal.style.display = 'none'; });
+
+    // --- BASE DE DATOS DE PREGUNTAS (Solo Inglés V2 Mejorado) ---
+    const examData = {
+        'ingles-v2': {
+            title: 'Parcial 2: Inglés Cosmetológico',
+            totalQuestions: 30, // 20 preguntas + 10 puntos de sequencing
+            questions: [
+                 // 5 Preguntas Opción Múltiple (Gramática/Vocabulario)
+                 { type: 'single', q: 'Choose the correct verb form: "The esthetician always ______ the skin before treatment."', o: ['prepare', 'prepares', 'prepared', 'preparing'], a: 1 },
+                 { type: 'single', q: 'Select the adjective: "This non-greasy formula feels light on the skin."', o: ['formula', 'feels', 'light', 'non-greasy'], a: 3 },
+                 { type: 'single', q: 'Complete the sentence: "We ______ the hydrating mask for 15 minutes yesterday."', o: ['leave', 'leaves', 'leaving', 'left'], a: 3 },
+                 { type: 'single', q: 'Which word means "calmante"?', o: ['Soothing', 'Toned', 'Brittle', 'Voluminous'], a: 0 },
+                 { type: 'single', q: 'Choose the correct adverb: "She applied the serum ______."', o: ['Thorough', 'Thoroughly', 'More thorough', 'Thoroughness'], a: 1 },
+
+                 // 5 Preguntas Identificación Gramatical (Opción Múltiple)
+                 { type: 'grammar', q: 'Identify the **verb** in the Past Tense:', sentence: 'First, I <span class="grammar-element-tag">cleansed</span> her face twice.', element: 'Verb (Past Tense)', o:['First', 'cleansed', 'face', 'twice'], a: 1}, 
+                 { type: 'grammar', q: 'Identify the **adjective** describing the skin:', sentence: 'The client arrived with very <span class="grammar-element-tag">dry</span> skin.', element: 'Adjective', o:['client', 'arrived', 'very', 'dry'], a: 3}, 
+                 { type: 'grammar', q: 'Identify the **adverb** modifying "heats":', sentence: 'This energy heats the deep layers <span class="grammar-element-tag">safely</span>.', element: 'Adverb', o:['energy', 'heats', 'deep', 'safely'], a: 3}, 
+                 { type: 'grammar', q: 'Identify a **noun** used as a tool:', sentence: 'She uses a machine with a diamond-tip <span class="grammar-element-tag">wand</span>.', element: 'Noun (tool)', o:['She', 'uses', 'diamond-tip', 'wand'], a: 3}, 
+                 { type: 'grammar', q: 'Identify the **verb** in the Future Tense:', sentence: 'You <span class="grammar-element-tag">will wear</span> protective eyewear.', element: 'Verb (Future Tense)', o:['You', 'will wear', 'protective', 'eyewear'], a: 1},
+
+                 // 5 Preguntas Construcción de Oraciones (Opción Múltiple)
+                 { type: 'single', q: 'Choose the correct order: "(Primero, la especialista realizó una limpieza profunda.)"', o: ['First, a deep cleansing performed the specialist.', 'Performed the specialist first a deep cleansing.', 'First, the specialist performed a deep cleansing.', 'A deep cleansing the specialist performed first.'], a: 2 },
+                 { type: 'single', q: 'Choose the correct order: "(Ella usó hábilmente una máquina de alta frecuencia.)"', o: ['She used skillfully a high-frequency machine.', 'Skillfully she used a high-frequency machine.', 'A high-frequency machine she used skillfully.', 'She skillfully used a high-frequency machine.'], a: 3 },
+                 { type: 'single', q: 'Choose the correct order: "(Previamente preparé su piel con una prebase hidratante.)"', o: ['I previously prepared her skin with a hydrating primer.', 'Prepared previously I her skin with a hydrating primer.', 'Her skin I prepared previously with a hydrating primer.', 'With a hydrating primer I prepared her skin previously.'], a: 0 },
+                 { type: 'single', q: 'Choose the correct order: "(Este instrumento exfolia suavemente la capa más externa.)"', o: ['Gently exfoliates this instrument the outermost layer.', 'This instrument gently exfoliates the outermost layer.', 'The outermost layer this instrument exfoliates gently.', 'Exfoliates gently this instrument the outermost layer.'], a: 1 },
+                 { type: 'single', q: 'Choose the correct order: "(Un protocolo adecuado siempre termina con una mascarilla reparadora.)"', o: ['Always ends a proper protocol with a repairing mask.', 'With a repairing mask always ends a proper protocol.', 'A proper protocol always ends with a repairing mask.', 'A repairing mask ends always a proper protocol.'], a: 2 },
+                 
+                 // 5 Preguntas de Traducción Español a Inglés (Opción Múltiple)
+                 { type: 'single', q: 'Translate: "La esteticista usa una máquina que produce ondas de radiofrecuencia."', o: ["The esthetician using machine that produce radiofrequency waves.", "The esthetician uses a machine that produces radiofrequency waves.", "The esthetician produces waves that use radiofrequency machine.", "Radiofrequency waves produces the machine the esthetician uses."], a: 1 },
+                 { type: 'single', q: 'Translate: "Para tu cita, elegirás un color de nuestra nueva colección."', o: ["You choose for your appointment a color from our new collection.", "A color you will choose from our new collection for your appointment.", "For your appointment, you will choosing a color from our new collection.", "For your appointment, you will choose a color from our new collection."], a: 3 },
+                 { type: 'single', q: 'Translate: "Después de eso, empujaré tus cutículas hacia atrás."', o: ["After that, I will push back your cuticles.", "I push back after that your cuticles.", "Your cuticles I will push back after that.", "Push back I will after that your cuticles."], a: 0 },
+                 { type: 'single', q: 'Translate: "El nuevo esmalte se secará muy rápido bajo nuestra lámpara LED."', o: ["Dry very fast the new polish under our LED lamp.", "Under our LED lamp the new polish will dry very fast.", "The new polish will dry very fast under our LED lamp.", "Very fast will dry the new polish under our LED lamp."], a: 2 },
+                 { type: 'single', q: 'Translate: "Un nuevo cliente siempre llena un formulario de historial clínico completo."', o: ["A new client always fills out a complete clinical history form.", "Always a new client fills out complete clinical history form.", "Fills out a new client always a complete clinical history form.", "A complete clinical history form fills out always a new client."], a: 0 },
+
+                 // 1 Pregunta de Secuenciación (Vale 10 puntos)
+                 { 
+                     type: 'sequencing', 
+                     q: 'Order the steps (1-10) for a client visit: <span class="instructions-es">(Ordena los pasos [1-10] para la visita de un cliente:)</span>', 
+                     items: [ // Orden Barajado Automáticamente
+                         "First, I gently cleansed her sensitive skin.", // Debería ser 3
+                         "Finally, the client paid for the excellent service.", // Debería ser 9
+                         "Welcome! Please, sit down comfortably.", // Debería ser 2
+                         "I recommended a daily hydrating cream.", // Debería ser 7
+                         "Then, I applied a soothing mask.", // Debería ser 4
+                         "The client arrived punctually at 10 AM.", // Debería ser 1
+                         "Afterward, I massaged her face lightly.", // Debería ser 5
+                         "I will finish with sunscreen now.", // Debería ser 8
+                         "Goodbye, have a wonderful day!", // Debería ser 10
+                         "Next, I will exfoliate her forehead carefully.", // Debería ser 6
+                     ],
+                     correctOrder: [ // Orden correcto para calificación
+                         "The client arrived punctually at 10 AM.", // 1
+                         "Welcome! Please, sit down comfortably.", // 2
+                         "First, I gently cleansed her sensitive skin.", // 3
+                         "Then, I applied a soothing mask.", // 4
+                         "Afterward, I massaged her face lightly.", // 5
+                         "Next, I will exfoliate her forehead carefully.", // 6
+                         "I recommended a daily hydrating cream.", // 7 ¡Corregido!
+                         "I will finish with sunscreen now.", // 8 ¡Corregido!
+                         "Finally, the client paid for the excellent service.", // 9
+                         "Goodbye, have a wonderful day!" // 10
+                     ] 
+                 } // Esta pregunta cuenta como las últimas 10 para llegar a 30 puntos totales.
+            ]
+        }
+    };
+
+    // Copia inicial de preguntas originales (antes de randomizar)
+     for (const key in examData) {
+         if (examData.hasOwnProperty(key) && examData[key].questions) {
+             examData[key].originalQuestions = JSON.parse(JSON.stringify(examData[key].questions));
+         }
+     }
+
+
+    // --- LÓGICA DE CADA EXAMEN (Función Universal) ---
+    function initializeExam(examSection, examKey) { 
+        examSection.innerHTML = ''; 
+        const examDiv = document.createElement('div');
+        examDiv.id = `exam-${examKey}`; 
+        examDiv.classList.add('exam-page'); 
+        examDiv.style.display = 'block'; 
+        examSection.appendChild(examDiv);
+
+        examDiv.innerHTML = generateExamHTML(examKey); 
+
+        const startTime = new Date();
+        let score = 0;
+        const data = examData[examKey];
+        const physicalTotalQuestions = examDiv.querySelectorAll('.question-card').length; // Tarjetas físicas
+        let isGraded = false;
+
+        const progressBar = examDiv.querySelector('.progress-bar');
+        const actionBtn = examDiv.querySelector('.action-btn');
+        const questionCards = examDiv.querySelectorAll('.question-card'); 
+
+        function updateProgressBar() {
+            let answeredCount = 0;
+            questionCards.forEach(card => {
+                if (card.dataset.answered === 'true') {
+                    answeredCount++;
+                }
+            });
+            const percentage = physicalTotalQuestions > 0 ? (answeredCount / physicalTotalQuestions) * 100 : 0;
+            progressBar.style.width = percentage + '%';
+            progressBar.textContent = `${Math.round(percentage)}%`;
+        }
+        
+        updateProgressBar(); 
+
+         // --- Lógica para preguntas de opción múltiple (single/multi/grammar) ---
+         examDiv.querySelectorAll('.options').forEach(container => {
+             container.addEventListener('click', function(event) {
+                 if (isGraded || !event.target.classList.contains('option')) return;
+                 const card = this.closest('.question-card');
+                 const wasAnswered = card.dataset.answered === 'true'; 
+
+                 const previouslySelected = this.querySelector('.option.selected');
+                 if (previouslySelected) previouslySelected.classList.remove('selected');
+                 
+                 event.target.classList.add('selected');
+                 card.classList.remove('unanswered-highlight');
+                 
+                 if (!wasAnswered) { 
+                     card.dataset.answered = 'true';
+                     updateProgressBar();
+                 }
+             });
+         });
+         
+         // --- Lógica para preguntas de secuenciación ---
+         examDiv.querySelectorAll('.sequencing-item select').forEach(select => {
+             select.addEventListener('change', function() {
+                 const card = this.closest('.question-card');
+                 const selects = card.querySelectorAll('.sequencing-item select');
+                 const allSelected = Array.from(selects).every(s => s.value !== '0');
+                 const wasAnswered = card.dataset.answered === 'true';
+
+                 if (allSelected && !wasAnswered) {
+                     card.dataset.answered = 'true';
+                     updateProgressBar();
+                 } else if (!allSelected && wasAnswered) {
+                      card.dataset.answered = 'false'; 
+                      updateProgressBar();
+                 }
+                  card.classList.remove('unanswered-highlight');
+             });
+         });
+
+
+        // --- Lógica del Botón de Acción (Calificar/Finalizar) ---
+        actionBtn.addEventListener('click', function() {
+            if (!isGraded) {
+                // --- FASE DE CALIFICACIÓN ---
+                 examDiv.querySelectorAll('.question-card').forEach(card => card.classList.remove('unanswered-highlight'));
+                
+                 let allAnswered = true;
+                 questionCards.forEach(card => {
+                      if (card.dataset.answered !== 'true') {
+                          allAnswered = false;
+                          card.classList.add('unanswered-highlight');
+                      }
+                 });
+
+                if (!allAnswered) {
+                    alert('Por favor, responde todas las preguntas antes de calificar.');
+                    return;
+                }
+
+                score = 0; 
+                
+                 questionCards.forEach((card, physicalIndex) => {
+                     // Asumiendo que el orden físico corresponde al lógico
+                     const questionData = data.questions[physicalIndex]; 
+                     const originalQuestionData = data.originalQuestions[physicalIndex]; 
+
+                     if (!questionData) return; 
+
+                     if (questionData.type === 'multi' || questionData.type === 'single' || questionData.type === 'grammar') {
+                         const container = card.querySelector('.options');
+                         const selectedOption = container.querySelector('.option.selected');
+                          if (!selectedOption) return; 
+
+                         if (questionData.type === 'multi') {
+                             const selectedIndex = Array.from(container.children).indexOf(selectedOption);
+                             if (questionData.v[selectedIndex] === true) { 
+                                 score++;
+                                 selectedOption.classList.add('valid');
+                             } else {
+                                 selectedOption.classList.add('invalid');
+                                 container.querySelectorAll('.option').forEach((opt, optIdx) => {
+                                     if (questionData.v[optIdx] === true) opt.classList.add('valid');
+                                 });
+                             }
+                         } else { // single y grammar
+                             if (selectedOption.dataset.correct === 'true') { 
+                                 score++;
+                                 selectedOption.classList.add('valid');
+                             } else {
+                                 selectedOption.classList.add('invalid');
+                                 const correctOption = container.querySelector('[data-correct="true"]');
+                                 if (correctOption) correctOption.classList.add('valid');
+                             }
+                         }
+                     } else if (questionData.type === 'sequencing') {
+                         const items = card.querySelectorAll('.sequencing-item');
+                         let questionScore = 0;
+                         items.forEach((item) => {
+                             const select = item.querySelector('select');
+                             const selectedOrder = parseInt(select.value);
+                             const sentenceText = item.querySelector('span').textContent.trim();
+                             const correctIndex = originalQuestionData.correctOrder.indexOf(sentenceText); 
+                             const feedbackSpan = item.querySelector('.sequencing-feedback');
+
+                             if (selectedOrder === (correctIndex + 1)) {
+                                  questionScore++;
+                                  feedbackSpan.textContent = '✔';
+                                  feedbackSpan.style.color = 'var(--valid-color)';
+                             } else {
+                                 feedbackSpan.textContent = `✘ (${correctIndex + 1})`; 
+                                 feedbackSpan.style.color = 'var(--invalid-color)';
+                             }
+                              select.disabled = true; 
+                         });
+                         score += questionScore; // Suma los puntos de esta pregunta (máx 10)
+                     } 
+                 });
+
+
+                isGraded = true;
+                this.textContent = 'Finalizar y Ver Calificación';
+                this.classList.add('ready-to-submit');
+                examDiv.querySelectorAll('.options, .sequencing-item select').forEach(el => {
+                     el.style.pointerEvents = 'none'; 
+                     if(el.tagName === 'SELECT') el.disabled = true; 
+                 });
+
+            } else {
+                // --- FASE DE FINALIZACIÓN Y ENVÍO ---
+                const loader = document.getElementById('loader');
+                loader.style.display = 'flex';
+
+                const studentName = examDiv.querySelector('.nombre').value || "No especificado";
+                const studentLic = examDiv.querySelector('.licenciatura').value || "No especificada";
+                const studentGroup = examDiv.querySelector('.grupo').value || "No especificado";
+                const studentMateria = examDiv.querySelector('.materia').value || "No especificada";
+                
+                // Usar data.totalQuestions (30) para la calificación
+                let finalScore = (score / data.totalQuestions) * 10; 
+                if (finalScore > 10) finalScore = 10;
+                if (finalScore < 0) finalScore = 0; 
+
+
+                const now = new Date();
+                const timestamp = now.toLocaleString('es-MX', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: true });
+                const endTime = new Date();
+                const timeDiff = endTime - startTime;
+                const minutes = Math.floor(timeDiff / 60000);
+                const seconds = ((timeDiff % 60000) / 1000).toFixed(0);
+                const timeTakenString = `${minutes} min, ${seconds} seg`;
+
+                const resultsCard = document.getElementById('results-card');
+                 resultsCard.querySelector('#card-materia').textContent = studentMateria;
+                 resultsCard.querySelector('#card-nombre').textContent = studentName;
+                 resultsCard.querySelector('#card-lic').textContent = studentLic;
+                 resultsCard.querySelector('#card-grupo').textContent = studentGroup;
+                 resultsCard.querySelector('#card-score').textContent = `${finalScore.toFixed(1)} / 10.0`;
+                 resultsCard.querySelector('#card-time').textContent = timeTakenString;
+                 resultsCard.querySelector('#card-timestamp').textContent = timestamp;
+                
+                const phoneNumber = "522221158614"; 
+                const message = `*Resultado de Examen de ${studentMateria}*:\n\n*Nombre:* ${studentName}\n*Licenciatura:* ${studentLic}\n*Grado y Grupo:* ${studentGroup}\n\n*Calificación Obtenida:* ${finalScore.toFixed(1)} / 10.0\n*Tiempo Empleado:* ${timeTakenString}\n*Fecha y Hora:* ${timestamp}`;
+                const whatsappLink = document.getElementById('whatsapp-link');
+                whatsappLink.href = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+
+                 const downloadBtnStudent = document.getElementById('download-student-copy');
+                 downloadBtnStudent.dataset.examKey = examKey; 
+                 downloadBtnStudent.onclick = () => { 
+                     generateAndDownloadExamFile(examKey, 'estudiante');
+                 };
+
+                setTimeout(() => {
+                    html2canvas(resultsCard, { scale: 2 }).then(canvas => {
+                        document.getElementById('result-image').src = canvas.toDataURL('image/png');
+                        loader.style.display = 'none';
+                        document.getElementById('results-modal').style.display = "flex";
+                    });
+                }, 500);
+
+                this.style.display = 'none'; 
+            }
+        });
+    }
+
+    // --- GENERACIÓN DINÁMICA DE PLANTILLAS DE EXAMEN ---
+    function generateExamHTML(examKey) {
+        const data = examData[examKey];
+        if (!data) return '<div>Error: Examen no encontrado.</div>';
+        
+        let baseHTML = `
+            <div class="main-container">
+                <div class="header"><h1>${data.title}</h1></div>
+                <div class="student-info">
+                     <input type="text" class="nombre" placeholder="Nombre Completo">
+                     <input type="text" class="licenciatura" placeholder="Licenciatura o Carrera"> 
+                     <input type="text" class="grupo" placeholder="Grado y Grupo">
+                     <input type="text" class="materia" value="${data.title}" readonly>
+                </div>
+                <div class="progress-container"><div class="progress-bar"></div></div>
+                <div class="exam-container">
+                    {{QUESTIONS}}
+                </div>
+                <button class="action-btn">Calificar Examen</button>
+            </div>`;
+        
+        let questionsHTML = '';
+        data.questions.forEach((item, index) => { // Usar preguntas randomizadas
+            let contentHTML = ''; 
+             if (item.type === 'multi' || item.type === 'single' || item.type === 'grammar') {
+                 let optionsHTML = '';
+                 item.o.forEach((opt, optIndex) => {
+                     if (item.type === 'multi') {
+                         optionsHTML += `<div class="option" data-validity="${item.v[optIndex]}">${String.fromCharCode(65 + optIndex)}) ${opt}</div>`;
+                     } else { 
+                         optionsHTML += `<div class="option" ${optIndex === item.a ? 'data-correct="true"' : ''}>${String.fromCharCode(65 + optIndex)}) ${opt}</div>`;
+                     }
+                 });
+                  contentHTML = `<div class="options">${optionsHTML}</div>`;
+                  if(item.type === 'grammar') {
+                       const cleanSentence = item.sentence.replace(/<\/?span[^>]*>/g, ''); 
+                      contentHTML = `<p class="grammar-id-sentence">${cleanSentence}</p>` + contentHTML;
+                  }
+
+             } else if (item.type === 'sequencing') {
+                  contentHTML = '<div class="sequencing-container">';
+                  item.displayItems.forEach((sentence) => { // Usar displayItems (barajado)
+                      contentHTML += `<div class="sequencing-item">
+                                        <select data-sentence="${sentence}">
+                                             <option value="0">-</option> 
+                                             ${Array.from({ length: item.items.length }, (_, i) => `<option value="${i + 1}">${i + 1}</option>`).join('')}
+                                        </select>
+                                        <span>${sentence}</span>
+                                        <span class="sequencing-feedback"></span> 
+                                     </div>`;
+                  });
+                  contentHTML += '</div>';
+             } 
+             // Omitir 'sentence' y 'matching' por ahora
+
+            questionsHTML += `
+                <div class="question-card" data-question-type="${item.type}" data-answered="false">
+                     <div class="question-header">Pregunta ${index + 1}${item.type === 'sequencing' ? ' (10 puntos)' : ''}</div>
+                     <p class="question-text">${item.q}</p>
+                     ${contentHTML} 
+                </div>`;
+        });
+
+        return baseHTML.replace('{{QUESTIONS}}', questionsHTML);
+    }
+
+    // --- Función de Descarga para Estudiante ---
+    function generateAndDownloadExamFile(examKey, forRole = 'estudiante') { 
+        const data = examData[examKey]; 
+        if (!data) return;
+
+        // Usar las preguntas originales para la clave
+        const questionsToUse = data.originalQuestions || data.questions; 
+
+        let fileContent = `COPIA DE EXAMEN - ${data.title.toUpperCase()}\n`;
+        fileContent += "========================================\n\n";
+
+        questionsToUse.forEach((q, index) => {
+            fileContent += `PREGUNTA ${index + 1}: ${q.q}\n\n`;
+            
+             if (q.type === 'multi' || q.type === 'single' || q.type === 'grammar') {
+                  q.o.forEach((opt, optIndex) => { 
+                     fileContent += `${String.fromCharCode(65 + optIndex)}) ${opt}\n`;
+                 });
+             } else if (q.type === 'sequencing'){
+                 fileContent += "Oraciones a ordenar:\n";
+                  q.items.forEach((item) => { // Usar items (orden original)
+                      fileContent += ` - ${item}\n`;
+                  });
+             }
+            fileContent += "\n";
+
+              if (q.type === 'multi') {
+                  const correctIndices = q.v.map((val, i) => val ? String.fromCharCode(65 + i) : null).filter(Boolean);
+                  fileContent += `RESPUESTA(S) CORRECTA(S): ${correctIndices.join(', ')}\n`;
+              } else if (q.type === 'single' || q.type === 'grammar') { 
+                 fileContent += `RESPUESTA CORRECTA: ${String.fromCharCode(65 + q.a)}) ${q.o[q.a]}\n`;
+              } else if (q.type === 'sequencing') {
+                   fileContent += `ORDEN CORRECTO:\n`;
+                    q.correctOrder.forEach((item, idx) => {
+                        fileContent += ` ${idx + 1}. ${item}\n`;
+                   });
+              }
+            fileContent += "----------------------------------------\n\n";
+        });
+
+        const blob = new Blob([fileContent], { type: 'text/plain;charset=utf-8' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = `Copia de Examen - ${data.title}.txt`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    }
+
+    // --- Lógica del modal de resultados ---
+    const resultsModalInstance = document.getElementById('results-modal');
+    if (resultsModalInstance) {
+        resultsModalInstance.querySelector('.close-btn').onclick = () => { resultsModalInstance.style.display = "none"; };
+        window.addEventListener('click', (event) => { if (event.target == resultsModalInstance) resultsModalInstance.style.display = "none"; });
+    }
+
+</script>
+</body>
+</html>
